@@ -1,56 +1,66 @@
-# Welcome to your Expo app 👋
+# Camera Timestamp, Weather, & Location App (React Native Expo & TypeScript)
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Aplikasi kamera berbasis mobile yang menempelkan informasi **waktu (*timestamp*)**, **lokasi (alamat & koordinat GPS)**, serta **temperatur dan kondisi cuaca** secara langsung ke hasil foto lalu menyimpannya ke galeri perangkat. Dibangun menggunakan **React Native Expo**, **TypeScript (`.tsx`)**, **Expo Router**, dan **Open-Meteo API** untuk memenuhi tugas mata kuliah **Pemrograman Mobile**.
 
-## Get started
+## Identitas Proyek
+- **Mata Kuliah:** Pemrograman Mobile
+- **Dosen Pengampu:** Estiyan Dwipriyoko, S.Kom., M.T.
+- **Pengembang:** Fajar Try Sutrasno (`41155050210053` — Teknik Informatika, Kelas C)
 
-1. Install dependencies
+---
 
+## Teknologi & Dependensi Utama
+- **Framework & Bahasa:** React Native, Expo (Expo Router), & TypeScript (`.tsx`)
+- **Kamera:** `expo-camera` (`CameraView` & `useCameraPermissions`)
+- **Lokasi & Geocoding:** `expo-location` (GPS & *Reverse Geocoding*)
+- **Sumber Data Cuaca:** **Open-Meteo Weather Forecast API** (gratis tanpa *API key*)
+- **Watermark & Galeri:** `react-native-view-shot` (`captureRef`) & `expo-media-library/legacy` (`saveToLibraryAsync`)
+- **Safe Area:** `react-native-safe-area-context`
+
+---
+
+## Fitur Utama
+1. **Pratinjau Kamera & Ganti Kamera:** Menampilkan *live preview* kamera belakang/depan menggunakan `CameraView` lengkap dengan tombol ganti kamera dan tombol *shutter* pengambilan foto.
+2. **Timestamp Real-Time:** Menampilkan tanggal dan jam berformat lokal Indonesia (`id-ID`) yang diperbarui otomatis setiap detik.
+3. **Deteksi Lokasi & Reverse Geocoding:** Mengambil koordinat GPS (`latitude`, `longitude`) melalui `expo-location` dan menerjemahkannya menjadi nama jalan, kecamatan, dan kota, dilengkapi tombol **Refresh Info**.
+4. **Informasi Suhu & Cuaca Otomatis:** Mengambil temperatur (`°C`) dan kode cuaca WMO terkini dari Open-Meteo API sesuai koordinat perangkat, lalu memetakannya ke deskripsi Bahasa Indonesia (*Cerah*, *Cerah Berawan*, *Berawan*, *Berkabut*, *Gerimis*, *Hujan*, *Salju*, *Badai Petir*).
+5. **Penggabungan Watermark & Simpan ke Galeri:** Membungkus hasil foto beserta kartu *overlay* informasi dalam satu kontainer, mengekspornya menjadi gambar `.jpg` utuh via `react-native-view-shot`, dan menyimpannya langsung ke galeri perangkat menggunakan `expo-media-library/legacy`.
+
+---
+
+## Struktur Folder
+```text
+camera-timestamp-app/
+├── assets/                  # Aset gambar & ikon aplikasi
+├── scripts/                 # Skrip utilitas proyek Expo
+├── src/
+│   ├── app/
+│   │   ├── _layout.tsx      # Konfigurasi layout navigasi Expo Router
+│   │   ├── explore.tsx      # Halaman sekunder bawaan template
+│   │   └── index.tsx        # Tampilan utama kamera, overlay metadata, & simpan galeri
+│   ├── components/          # Komponen UI reusable
+│   ├── constants/           # Konstanta tema & konfigurasi
+│   ├── hooks/               # Custom React hooks
+│   └── global.css           # Gaya global
+├── app.json                 # Konfigurasi aplikasi & plugin izin kamera, lokasi, galeri
+├── package.json             # Daftar dependensi & skrip NPM
+├── tsconfig.json            # Konfigurasi TypeScript
+└── README.md                # Dokumentasi proyek
+```
+
+---
+
+## Cara Menjalankan Proyek
+1. **Clone repositori & instal dependensi:**
    ```bash
+   git clone [https://github.com/jayenn11/camera-timestamp-app.git](https://github.com/jayenn11/camera-timestamp-app.git)
+   cd camera-timestamp-app
    npm install
    ```
-
-2. Start the app
-
+2. **Jalankan server pengembangan Expo:**
    ```bash
    npx expo start
    ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
-
-### Other setup steps
-
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+3. **Buka aplikasi:**
+   - Pindai QR code menggunakan **Expo Go** di perangkat iOS/Android.
+   - Berikan izin **Kamera**, **Lokasi**, dan **Galeri** saat diminta agar seluruh fitur dapat berjalan optimal.
